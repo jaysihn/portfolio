@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A visual Google Scholar-powered portfolio for Jason Morrison."
+    />
+    <meta name="theme-color" content="#03040a" />
+    <title>Jason Morrison | Research Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="Go to overview">
+        <span class="brand-photo">
+          <img src="assets/profile-headshot.png" alt="" onerror="this.parentElement.classList.add('is-missing')" />
+          <span>JM</span>
+        </span>
+        <span>Jason Morrison</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#products">Products</a>
+        <a href="#media">Media</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#themes">Themes</a>
+        <a href="#work">Work</a>
+        <a href="#network">Network</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="overview" id="overview">
+        <div class="profile-panel">
+          <div class="profile-copy">
+            <p class="eyebrow">Google Scholar visual portfolio</p>
+            <h1 id="profile-name">Jason Morrison</h1>
+            <p class="profile-title" id="profile-title"></p>
+            <div class="profile-actions">
+              <a id="scholar-link" class="button primary" href="#" rel="noreferrer">Scholar -></a>
+              <a class="button" href="https://morrdigital.com/" rel="noreferrer">MorrDigital -></a>
+              <a class="button" href="#themes">Explore themes</a>
+            </div>
+          </div>
+          <div class="impact-orbit" aria-label="Publication impact visualization">
+            <canvas id="impact-canvas" width="560" height="360"></canvas>
+          </div>
+        </div>
+
+        <div class="metric-grid" aria-label="Scholar metrics">
+          <article class="metric">
+            <span class="metric-label">Citations</span>
+            <strong id="metric-citations">0</strong>
+            <span id="metric-citations-recent">0 since 2019</span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">h-index</span>
+            <strong id="metric-h">0</strong>
+            <span id="metric-h-recent">0 since 2019</span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">i10-index</span>
+            <strong id="metric-i10">0</strong>
+            <span id="metric-i10-recent">0 since 2019</span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Works</span>
+            <strong id="metric-works">0</strong>
+            <span id="metric-years">Across active years</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section product-section" id="products">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Independent products</p>
+            <h2>MorrDigital</h2>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+
+      <section class="section media-section" id="media">
+        <div class="section-head media-head">
+          <div>
+            <p class="eyebrow">Public references</p>
+            <h2>Media & Artifacts</h2>
+          </div>
+          <p class="disclosure-note">
+            Publicly disclosed products, coverage, and artifacts connected to areas of professional
+            work. Role details are limited to information that can be shared publicly.
+          </p>
+        </div>
+        <div class="media-grid" id="media-grid"></div>
+      </section>
+
+      <section class="section" id="timeline">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Publication rhythm</p>
+            <h2>Timeline</h2>
+          </div>
+          <div class="legend">
+            <span><i class="swatch pubs"></i>Works</span>
+            <span><i class="swatch cites"></i>Citations</span>
+          </div>
+        </div>
+        <div class="timeline-layout">
+          <div class="timeline" id="timeline-chart"></div>
+          <aside class="timeline-detail" id="timeline-detail" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section class="section theme-section" id="themes">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Automatic tagging</p>
+            <h2>Theme Map</h2>
+          </div>
+        </div>
+        <div class="theme-board" id="theme-board"></div>
+      </section>
+
+      <section class="section work-section" id="work">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Scholar entries</p>
+            <h2>Work Explorer</h2>
+          </div>
+          <div class="toolbar">
+            <label class="search-field">
+              <span>Search</span>
+              <input id="search-input" type="search" placeholder="Title, author, patent..." />
+            </label>
+            <label class="select-field">
+              <span>Type</span>
+              <select id="type-filter"></select>
+            </label>
+            <label class="select-field">
+              <span>Theme</span>
+              <select id="theme-filter"></select>
+            </label>
+            <div class="segmented" role="group" aria-label="Sort publications">
+              <button class="segment active" data-sort="citations" type="button">Impact</button>
+              <button class="segment" data-sort="year" type="button">Year</button>
+              <button class="segment" data-sort="title" type="button">A-Z</button>
+            </div>
+          </div>
+        </div>
+        <div class="publication-grid" id="publication-grid"></div>
+      </section>
+
+      <section class="section network-section" id="network">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Co-inventor signal</p>
+            <h2>Collaboration Network</h2>
+          </div>
+        </div>
+        <div class="network-layout">
+          <div class="type-chart" id="type-chart"></div>
+          <div class="collaborators" id="collaborators"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="updated-at"></span>
+    </footer>
+
+    <script src="data/scholar.js"></script>
+    <script src="data/portfolio.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
