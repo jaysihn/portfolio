@@ -1,4 +1,7 @@
 window.PORTFOLIO_DATA = {
+  profile: {
+    title: "Distinguished Mechanical Engineer at Vertiv - Strategic Thermal Labs",
+  },
   products: [
     {
       name: "MorrDigital",

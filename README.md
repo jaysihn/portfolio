@@ -26,6 +26,8 @@ Google Scholar may rate-limit or block automated requests. If that happens, reru
 
 ## Curated Portfolio Content
 
+Set `profile.title` in `data/portfolio.js` to override the displayed role. Scholar syncs preserve this curated title.
+
 Edit `data/portfolio.js` to update independent product work or public media/artifact links. Keep confidential employer details out of this file; use externally verifiable links and public descriptions only.
 
 Media cards use local copies stored in `assets/media` so the portfolio still renders if a publisher CDN changes or goes offline. Keep `sourceImageUrl` as traceability for where each local image came from.

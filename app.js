@@ -29,7 +29,7 @@ function setText(id, value) {
 
 function renderProfile() {
   setText("profile-name", data.profile.name);
-  setText("profile-title", data.profile.title);
+  setText("profile-title", portfolioData.profile?.title || data.profile.title);
   setText("metric-citations", formatter.format(metricValue("citations")));
   setText(
     "metric-citations-recent",
