@@ -42,10 +42,10 @@ function renderProfile() {
     "metric-i10-recent",
     `${formatter.format(metricValue("i10Index", "since2019"))} since 2019`,
   );
-  setText("metric-works", formatter.format(data.publications.length));
+  setText("metric-patents", formatter.format(data.derived.patents));
 
-  const years = data.derived.byYear.map((entry) => entry.year).filter(Boolean);
-  setText("metric-years", `${Math.min(...years)}-${Math.max(...years)}`);
+  const years = data.publications.filter((entry) => entry.type === "Patent").map((entry) => entry.year).filter(Boolean);
+  setText("metric-years", years.length ? `${Math.min(...years)}-${Math.max(...years)}` : "No patents listed");
   setText("updated-at", `Updated from Scholar on ${new Date(data.profile.updatedAt).toLocaleDateString()}`);
   document.getElementById("scholar-link").href = data.profile.sourceUrl;
 }
@@ -87,7 +87,7 @@ function renderImpactCanvas() {
 
     context.beginPath();
     context.arc(x, y, size, 0, Math.PI * 2);
-    context.fillStyle = publication.type === "Patent" ? "#8b5cf6" : "#72d4ff";
+    context.fillStyle = publication.type.startsWith("Patent") ? "#8b5cf6" : "#72d4ff";
     context.globalAlpha = 0.88;
     context.fill();
     context.globalAlpha = 1;

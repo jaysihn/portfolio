@@ -1,4 +1,5 @@
 import { writeFile } from "node:fs/promises";
+import { isPatent, patentCount } from "./patent-status.mjs";
 
 const PROFILE_URL =
   "https://scholar.google.com/citations?user=0z57_0kAAAAJ&hl=en&cstart=0&pagesize=100";
@@ -175,7 +176,7 @@ function publicationType(publication) {
   const venue = publication.venue.toLowerCase();
   const title = publication.title.toLowerCase();
 
-  if (venue.includes("patent")) return "Patent";
+  if (isPatent(publication.venue)) return "Patent";
   if (venue.includes("arxiv") || title.includes("preprint")) return "Preprint";
   if (venue.includes("conference") || venue.includes("proceedings")) return "Conference";
   if (venue.includes("journal")) return "Journal";
@@ -337,12 +338,12 @@ const data = {
   profile,
   metrics,
   publications,
-  derived: buildDerived(publications),
+  derived: { ...buildDerived(publications), patents: patentCount(publications) },
 };
 
 const output = `window.SCHOLAR_DATA = ${JSON.stringify(data, null, 2)};\n`;
 await writeFile(new URL("../data/scholar.js", import.meta.url), output, "utf8");
 
 console.log(
-  `Wrote data/scholar.js with ${publications.length} publications for ${profile.name}.`,
+  `Wrote data/scholar.js with ${data.derived.patents} patents and ${publications.length} total Scholar entries for ${profile.name}.`,
 );

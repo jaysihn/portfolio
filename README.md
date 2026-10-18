@@ -20,6 +20,8 @@ Run:
 node tools/sync-scholar.mjs
 ```
 
+The headline counts Scholar entries with `Patent` in their venue, including both grants and applications, together as patents. All are labeled `Patent` in the searchable list. Counts represent Scholar records, not unique inventions or patent families. Citation metrics cover the entire Scholar profile.
+
 Google Scholar may rate-limit or block automated requests. If that happens, rerun later or replace `data/scholar.js` with manually exported publication data using the same `window.SCHOLAR_DATA = ...` shape.
 
 ## Curated Portfolio Content
